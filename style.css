@@ -364,3 +364,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 44px;margin-top:20px}
 .pv-audio-name{flex:1 1 160px;min-width:0;font-size:12px;color:var(--dim);letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pv-audio.on{border-style:solid;border-color:var(--accent2)}
 .pv-audio.on .pv-audio-name{color:var(--accent2)}
+
+/* SECTION: lazy-timing */
+.lazy-card{border-color:var(--accentSoft)}
+.lazy-desc{margin:6px 0 10px;line-height:1.8;color:var(--dim)}
+.lazy-row{display:flex;gap:8px;flex-wrap:wrap}
+.lazy-state{margin-top:10px;color:var(--dim2)}
+.lazy-state.ok{color:var(--accent2)}
+.lazy-state.warn{color:var(--gold)}

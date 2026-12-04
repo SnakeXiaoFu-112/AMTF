@@ -1486,3 +1486,114 @@ pvAudio.addEventListener('ended', () => {
   if(pv.playing){ pv.playing = false; pv.last = 0; pvUpdatePlayIcon(); cancelAnimationFrame(pv.raf); }
 });
 pvAudio.addEventListener('play', () => { pv.last = 0; });
+
+/* =========================================================
+   SECTION: lazy-timing 懒人一键打点
+   ========================================================= */
+function lazyStatus(msg, cls){
+  const el = $('#lazyState');
+  el.textContent = msg;
+  el.className = 'mini lazy-state' + (cls ? ' ' + cls : '');
+}
+function lazyReady(){
+  if(!tm.ready || !tm.duration){ toast('先载入音频或视频'); return false; }
+  if(!tm.lines.length){ toast('先粘贴台词并生成列表'); return false; }
+  return true;
+}
+async function lazyDecode(){
+  const m = activeMedia();
+  const url = m.currentSrc || m.src;
+  const ab = await (await fetch(url)).arrayBuffer();
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const ctx = new AC();
+  try{
+    return await new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej));
+  } finally { if(ctx.close) ctx.close(); }
+}
+function lazySegments(buf){
+  const sr = buf.sampleRate;
+  const data = buf.getChannelData(0);
+  const win = Math.max(1, Math.floor(sr * 0.05));
+  const n = Math.floor(data.length / win);
+  const rms = new Float32Array(n);
+  for(let i = 0; i < n; i++){
+    let sum = 0;
+    for(let j = 0; j < win; j++){ const v = data[i * win + j]; sum += v * v; }
+    rms[i] = Math.sqrt(sum / win);
+  }
+  const sorted = Array.from(rms).sort((a, b) => a - b);
+  const p95 = sorted[Math.floor(n * 0.95)] || 0;
+  const thr = Math.max(0.008, p95 * 0.18);
+  const gapMax = Math.round(0.28 / 0.05);
+  const segs = [];
+  let start = -1, gap = 0;
+  for(let i = 0; i < n; i++){
+    if(rms[i] > thr){
+      if(start < 0) start = i;
+      gap = 0;
+    } else if(start >= 0){
+      gap++;
+      if(gap > gapMax){ segs.push([start * 0.05, (i - gap) * 0.05]); start = -1; gap = 0; }
+    }
+  }
+  if(start >= 0) segs.push([start * 0.05, n * 0.05]);
+  return segs.filter(sg => sg[1] - sg[0] >= 0.35);
+}
+function lazyAssign(segs, lines, durMs){
+  const N = lines.length;
+  const weights = lines.map(l => Math.max(2, l.text.replace(/\s/g, '').length));
+  const total = weights.reduce((a, b) => a + b, 0);
+  if(segs.length >= N){
+    const ss = segs.map(sg => [sg[0] * 1000, sg[1] * 1000]);
+    while(ss.length > N){
+      let bi = 0, bg = Infinity;
+      for(let i = 0; i < ss.length - 1; i++){
+        const g = ss[i + 1][0] - ss[i][1];
+        if(g < bg){ bg = g; bi = i; }
+      }
+      ss[bi] = [ss[bi][0], ss[bi + 1][1]];
+      ss.splice(bi + 1, 1);
+    }
+    const bounds = [ss[0][0]];
+    for(let i = 0; i < N; i++){
+      bounds.push(i < N - 1 ? (ss[i][1] + ss[i + 1][0]) / 2 : ss[i][1]);
+    }
+    return { bounds: bounds, mode: 'silence' };
+  }
+  const bounds = [0];
+  let acc = 0;
+  for(let i = 0; i < N; i++){ acc += weights[i]; bounds.push(durMs * acc / total); }
+  return { bounds: bounds, mode: 'even' };
+}
+async function lazyRun(alsoExport){
+  if(!lazyReady()) return;
+  const btn = $('#lazyAuto');
+  btn.disabled = true;
+  lazyStatus('正在分析音频停顿…');
+  try{
+    let res;
+    try{
+      const buf = await lazyDecode();
+      res = lazyAssign(lazySegments(buf), tm.lines, tm.duration * 1000);
+    }catch(e){
+      res = lazyAssign([], tm.lines, tm.duration * 1000);
+    }
+    const b = res.bounds;
+    tm.lines.forEach((l, i) => {
+      l.start = Math.round(b[i]);
+      l.end = Math.round(Math.max(b[i + 1], b[i] + 200));
+    });
+    tm.cur = 0;
+    renderLines();
+    if(res.mode === 'silence'){
+      lazyStatus('完成：按音频停顿为 ' + tm.lines.length + ' 句分配了起止时间，可微调或直接导出', 'ok');
+      toast('懒人打点完成（停顿检测）');
+    } else {
+      lazyStatus('完成：停顿不足，已按句长均分估算，建议试听后微调', 'warn');
+      toast('懒人打点完成（均分估算）');
+    }
+    if(alsoExport && saveAs(exportKind)) toast('已导出 ' + exportKind.toUpperCase());
+  } finally { btn.disabled = false; }
+}
+$('#lazyAuto').onclick = () => lazyRun(false);
+$('#lazyAutoExport').onclick = () => lazyRun(true);
