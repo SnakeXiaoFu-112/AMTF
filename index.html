@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神奇喵喵物语字幕组 · Amazing Meowtale Fansub</title>
+<meta name="description" content="神奇喵喵物语字幕组（Amazing Meowtale Fansub / AMF）—— 在线预览卡拉OK字幕、在线打点、导出与下载字幕文件，附成员打卡与个人中心。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <ellipse cx="6.2" cy="9" rx="2.1" ry="2.7" fill="#FF8FB1"/>
+          <ellipse cx="12" cy="6.9" rx="2.1" ry="2.9" fill="#FFD166"/>
+          <ellipse cx="17.8" cy="9" rx="2.1" ry="2.7" fill="#7DE3C3"/>
+          <path d="M12 11.4c3.2 0 5.8 2.2 5.8 4.9 0 2.3-2.2 3.6-5.8 3.6s-5.8-1.3-5.8-3.6c0-2.7 2.6-4.9 5.8-4.9Z" fill="#FF8FB1"/>
+        </svg>
+      </span>
+      <span class="brand-txt">
+        <span class="brand-cn">神奇喵喵物语字幕组</span>
+        <span class="brand-en">Amazing Meowtale Fansub</span>
+      </span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#preview">卡拉OK预览</a>
+      <a href="#timing">在线打点</a>
+      <a href="#download">文件下载</a>
+      <a href="#about">关于我们</a>
+    </nav>
+
+    <div class="nav-act">
+      <button class="ic-btn" id="openSettings" title="设置" aria-label="设置">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 15a1.6 1.6 0 0 0 .32 1.77l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.77-.32 1.6 1.6 0 0 0-1 1.47V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.47 1.6 1.6 0 0 0-1.77.32l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .32-1.77 1.6 1.6 0 0 0-1.47-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.47-1 1.6 1.6 0 0 0-.32-1.77l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.6 1.6 0 0 0 1.77.32H9a1.6 1.6 0 0 0 1-1.47V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.47 1.6 1.6 0 0 0 1.77-.32l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.32 1.77V9a1.6 1.6 0 0 0 1.47 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.47 1Z"/>
+        </svg>
+      </button>
+      <button class="pill-btn" id="openCheckin">打卡</button>
+      <button class="pill-btn solid" id="openAuth">登录</button>
+      <div class="user-chip" id="userChip">
+        <span class="ava" id="navAva">喵</span>
+        <span class="uinfo"><b id="navCn">成员</b><i id="navStreak">连续 0 天</i></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" style="padding-top:60px">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-tag"><span class="dot"></span>AMF · 卡拉OK字幕工作台</div>
+      <h1><span class="grad">神奇喵喵物语</span><br>字幕组</h1>
+      <div class="hero-en">Amazing Meowtale Fansub</div>
+      <p class="hero-p">一群爱 Furry 的人，认真做字幕。在这里预览卡拉OK字幕、逐句打点对轴、导出并下载字幕原文件，还能每天来一道小题打个卡。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#preview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6Z"/></svg>
+          预览卡拉OK字幕
+        </a>
+        <a class="btn btn-ghost" href="#timing">去在线打点</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>ASS / LRC</b><span>多格式预览</span></div>
+        <div><b>Timing</b><span>键盘打点对轴</span></div>
+        <div><b>Theme</b><span>自定义主题</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <span class="amf">AMF · STUDIO</span>
+      <span class="spot"></span>
+      <span class="hero-kanji">喵</span>
+      <span class="lyric">毛茸茸的夜晚，灯一盏盏亮起</span>
+      <span class="marquee"><span>KARAOKE</span><span>·</span><span>TIMING</span><span>·</span><span>FANSUB</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模块一：卡拉OK预览 ================= -->
+<section id="preview" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Module 01</div>
+      <h2 class="sec-title">卡拉OK字幕<em>在线预览</em></h2>
+      <p class="sec-desc">导入 <b style="color:var(--accent2)">.ass / .ssa</b>（支持 \k、\kf、\ko 逐字上色），也支持 <b style="color:var(--accent2)">.lrc / .txt / .srt</b>，自动按句均分上色。</p>
+    </div>
+
+    <div class="mod">
+      <div class="mod-top">
+        <span class="mod-num">01</span>
+        <div>
+          <div class="mod-title">Karaoke Preview</div>
+          <div class="mod-sub">.ass · .ssa · .lrc · .txt · .srt</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="pvDemoSel" class="chip" style="padding:6px 8px;background:var(--panel);border-radius:9px">
+            <option value="ass">示例 · ASS 卡拉OK</option>
+            <option value="lrc">示例 · LRC</option>
+            <option value="txt">示例 · TXT</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" id="pvDemo">载入</button>
+          <button class="btn btn-ghost btn-sm" id="pvClear">清空</button>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="pv-grid">
+          <div>
+            <div class="stage" id="stage">
+              <div class="placeholder" id="stagePh">点击选择字幕文件，或载入示例<br><span style="font-size:11px;letter-spacing:.14em">DROP .ASS / .LRC / .TXT / .SRT</span></div>
+              <div class="subline" id="subline" style="display:none;font-size:34px"></div>
+              <div class="nextline" id="nextline"></div>
+              <span class="watermark">AMF · 神奇喵喵物语字幕组</span>
+            </div>
+            <div class="pv-ctrl">
+              <button class="play-btn" id="pvPlay" aria-label="播放">
+                <svg id="pvIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6Z"/></svg>
+              </button>
+              <div class="track" id="pvTrack"><i></i><b id="pvFill"></b><u id="pvKnob"></u></div>
+              <div class="tc"><b id="pvNow">0:00.00</b> / <span id="pvDur">0:00.00</span></div>
+              <select id="pvSpeed" class="chip" style="padding:5px 8px;background:var(--panel);border-radius:8px">
+                <option value="0.5">0.5×</option>
+                <option value="0.75">0.75×</option>
+                <option value="1" selected>1.0×</option>
+                <option value="1.5">1.5×</option>
+              </select>
+            </div>
+            <!-- SECTION: pv-audio -->
+            <div class="pv-audio" id="pvAudioBar">
+              <label class="btn btn-ghost btn-sm" for="pvAudioFile">载入音频</label>
+              <input type="file" id="pvAudioFile" accept="audio/*" class="hide">
+              <span class="pv-audio-name" id="pvAudioName">未载入音频 · 预览按内置时间轴播放</span>
+              <button class="btn btn-ghost btn-sm hide" id="pvAudioRemove" type="button">移除</button>
+            </div>
+            <audio id="pvAudio" preload="metadata"></audio>
+          </div>
+
+          <div>
+            <div class="side-card">
+              <div class="side-h">字幕文件</div>
+              <label class="drop" id="pvDrop">
+                <b>拖入或点击上传</b>
+                <span>.ass / .ssa / .lrc / .txt / .srt</span>
+                <input type="file" id="pvFile" accept=".ass,.ssa,.lrc,.txt,.srt,text/plain" hidden>
+              </label>
+              <div class="row-between" style="margin-top:12px">
+                <span class="mini" id="pvName">尚未载入文件</span>
+                <span class="mini" id="pvCount">0 句</span>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-h">显示设置</div>
+              <div class="row-between" style="margin-bottom:10px">
+                <span class="mini">高亮色</span>
+                <div class="chips">
+                  <button class="chip on" data-hl="theme">主题</button>
+                  <button class="chip" data-hl="#FF8FB1">桃粉</button>
+                  <button class="chip" data-hl="#7DE3C3">薄荷</button>
+                  <button class="chip" data-hl="#FFD166">暖金</button>
+                </div>
+              </div>
+              <div class="row-between" style="margin-bottom:6px">
+                <span class="mini">字号</span>
+                <span class="mini" id="pvSizeVal">34 px</span>
+              </div>
+              <input class="range" type="range" id="pvSize" min="20" max="64" value="34">
+            </div>
+
+            <div class="side-card">
+              <div class="side-h">提示</div>
+              <p class="mini" style="line-height:1.9">
+                · 卡拉OK时长以「厘秒」计，<b>\k30</b> 即 0.3 秒。<br>
+                · LRC / TXT 没有 K 值时按句长均分上色。<br>
+                · 空格或点击画面可播放 / 暂停。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模块二：在线打点 ================= -->
+<section id="timing" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Module 02</div>
+      <h2 class="sec-title">在线<em>打点</em>工具</h2>
+      <p class="sec-desc">载入视频或音频（支持 .wav / .mp3 / .m4a / .flac 及常见视频格式），把台词贴进来，按 <span class="kbd">I</span> 记开始、<span class="kbd">O</span> 记结束、<span class="kbd">空格</span> 播放暂停，一句一句敲出来。</p>
+    </div>
+
+    <div class="mod">
+      <div class="mod-top">
+        <span class="mod-num">02</span>
+        <div>
+          <div class="mod-title">Timing Workbench</div>
+          <div class="mod-sub">本地文件不上传，全部在浏览器里运行</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="tmReset">重置进度</button>
+          <button class="btn btn-primary btn-sm" id="tmExport">导出 ASS</button>
+        </div>
+      </div>
+      <div class="mod-body">
+        <div class="tm-grid">
+          <div>
+            <div class="media-box" id="mediaBox">
+              <div class="media-empty" id="mediaEmpty">
+                <b>载入音视频文件</b>
+                视频 mp4 / mkv · 音频 wav / mp3 / m4a / flac<br>
+                <button class="btn btn-ghost btn-sm" style="margin-top:10px" id="tmPick">选择文件</button>
+              </div>
+              <video id="tmVideo" style="display:none" playsinline controls></video>
+              <audio id="tmAudio" style="display:none"></audio>
+              <canvas class="wave" id="waveCanvas" style="display:none"></canvas>
+            </div>
+
+            <div class="tm-bar">
+              <button class="play-btn" id="tmPlay" style="width:34px;height:34px">
+                <svg id="tmPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.6v12.8c0 .8.9 1.3 1.6.9l10-6.4a1 1 0 0 0 0-1.7l-10-6.4A1 1 0 0 0 8 5.6Z"/></svg>
+              </button>
+              <div class="clock" id="tmClock">0:00.00</div>
+              <div class="mini" style="margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" id="tmState">未载入媒体</div>
+            </div>
+
+            <div class="tap-row">
+              <button class="tap" id="tapIn"><b>开场</b><span>SET START · I</span></button>
+              <button class="tap" id="tapOut"><b>收尾</b><span>SET END · O</span></button>
+            </div>
+            <div class="tap-row" style="grid-template-columns:1fr 1fr 1fr">
+              <button class="tap" id="tapPrev" style="padding:11px 6px"><b style="font-size:13px">上一句</b><span>← / P</span></button>
+              <button class="tap" id="tapPlay" style="padding:11px 6px"><b style="font-size:13px" id="tapPlayTxt">播放</b><span>SPACE</span></button>
+              <button class="tap" id="tapNext" style="padding:11px 6px"><b style="font-size:13px">下一句</b><span>→ / N</span></button>
+            </div>
+            <p class="mini" style="margin-top:12px;line-height:1.9">
+              当前句：<b id="tmCur" style="color:var(--accent)">—</b>
+            </p>
+          </div>
+
+          <div>
+            <div class="side-card">
+              <div class="side-h">台词（一行一句）</div>
+              <textarea id="tmScript" rows="5" placeholder="把台词粘进来&#10;毛茸茸的夜晚，灯一盏盏亮起&#10;尾巴摇起来，别害怕摔跤"></textarea>
+              <div class="row-between" style="margin-top:10px">
+                <span class="mini" id="tmCount">0 句待打点</span>
+                <div style="display:flex;gap:8px">
+                  <button class="btn btn-ghost btn-sm" id="tmLoadAss">从字幕读取</button>
+                  <button class="btn btn-ghost btn-sm" id="tmApply">生成列表</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="side-card" style="padding:0;overflow:hidden">
+              <div class="side-h" style="padding:14px 16px 0;margin-bottom:10px">打点列表</div>
+              <div class="lines" id="tmLines">
+                <div class="empty">生成列表后在这里打点</div>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-h">导出选项</div>
+              <div class="chips">
+                <button class="chip on" id="exAss">ASS 字幕</button>
+                <button class="chip" id="exSrt">SRT 字幕</button>
+                <button class="chip" id="exTxt">时间轴 TXT</button>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:12px;width:100%" id="tmDownload">下载导出文件</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 模块三：下载 ================= -->
+<section id="download" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Module 03</div>
+      <h2 class="sec-title">原文件<em>下载</em></h2>
+      <p class="sec-desc">本次会话里上传的字幕、音视频，以及生成的字幕文件都会出现在下面的文件柜里，随时取回。</p>
+    </div>
+
+    <div class="dl-grid">
+      <div class="dl-card">
+        <div class="dl-ic">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <h4>打点结果 · .ass</h4>
+        <p>带样式表头的完整 ASS，可直接压进视频。</p>
+        <button class="btn btn-ghost btn-sm" id="dlAss">下载</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-ic" style="background:var(--panel2);border-color:var(--line2)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </div>
+        <h4>打点结果 · .srt</h4>
+        <p>兼容性最好的通用格式，剪辑软件都能吃。</p>
+        <button class="btn btn-ghost btn-sm" id="dlSrt">下载</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-ic" style="background:var(--panel2);border-color:var(--line2)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+        <h4>空白模板 · .ass</h4>
+        <p>带 AMF 标准样式，新建项目时直接套用。</p>
+        <button class="btn btn-ghost btn-sm" id="dlTpl">下载</button>
+      </div>
+      <div class="dl-card">
+        <div class="dl-ic" style="background:var(--panel2);border-color:var(--line2)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"><path d="m12 16 4-4-4-4"/><path d="M8 12h8"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h4>示例字幕 · .lrc</h4>
+        <p>带时间轴的示例文件，拿来练手正好。</p>
+        <button class="btn btn-ghost btn-sm" id="dlDemo">下载</button>
+      </div>
+    </div>
+
+    <div class="files">
+      <div class="files-h"><span>文件柜 · 本次会话</span><span id="filesCount">0 个文件</span></div>
+      <div id="fileList"><div class="empty">还没有文件，上传或导出后会自动收进来</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 关于 ================= -->
+<section id="about" style="padding-top:6px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">About</div>
+      <h2 class="sec-title">关于<em>我们</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="leader">
+          <div class="ava big" style="width:56px;height:56px;font-size:20px;border-radius:18px">柚</div>
+          <div>
+            <b>貓柚マル</b>
+            <span>Leader · 组长</span>
+          </div>
+        </div>
+        <p class="about-p">Amazing Meowtale Fansub（神奇喵喵物语字幕组，简称 AMF）由组长貓柚マル发起，是一群热爱 Furry 圈的小伙伴凑在一起做字幕的小组。我们因为同一批毛茸茸的角色相遇，也想让更多人看懂它们的故事。</p>
+        <p class="about-p">一句一句听，一帧一帧对。翻译、校对、时间轴、特效、压制，每一步都自己来。我们不追求最快，只想把每句台词的语气、每个梗的味道都留住。</p>
+        <p class="quote">「一群爱 Furry 的人，认真做字幕。」</p>
+        <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap">
+          <span class="chip on" style="pointer-events:none">翻译</span>
+          <span class="chip" style="pointer-events:none">校对</span>
+          <span class="chip" style="pointer-events:none">时轴</span>
+          <span class="chip" style="pointer-events:none">压制</span>
+          <span class="chip" style="pointer-events:none">长期招募</span>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <div class="row-between" style="margin-bottom:12px">
+          <span class="side-h" style="margin:0">片尾滚轴文案</span>
+          <button class="btn btn-ghost btn-sm" data-copy="#rollText">复制</button>
+        </div>
+        <div class="roll" id="rollText">本中字由【神奇喵喵物语字幕组（AMF）】倾情制作，相见即是缘，不妨一键三连。【组长】貓柚マル【片源】貓柚マル【翻译】貓柚マル【校对】貓柚マル【时间轴】貓柚マル【压制】貓柚マル。严禁二传二改，禁止商用。字幕如有错漏，欢迎私信指出。</div>
+
+        <div class="row-between" style="margin:20px 0 12px">
+          <span class="side-h" style="margin:0">署名卡</span>
+          <button class="btn btn-ghost btn-sm" data-copy="#cardText">复制</button>
+        </div>
+        <div class="roll" id="cardText">Amazing Meowtale Fansub
+神奇喵喵物语字幕组｜AMF
+
+组长　貓柚マル
+片源　貓柚マル
+翻译　貓柚マル
+校对　貓柚マル
+时间轴　貓柚マル
+压制　貓柚マル
+
+本字幕由 Amazing Meowtale Fansub（AMF）制作
+仅供学习交流，请勿用于商业用途</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>Amazing Meowtale Fansub</b> · 神奇喵喵物语字幕组（AMF）</span>
+    <span>所有文件均在浏览器本地处理，不上传服务器</span>
+  </div>
+</footer>
+
+<!-- ================= 遮罩 ================= -->
+<div class="scrim" id="scrim"></div>
+
+<!-- ================= 设置抽屉 ================= -->
+<aside class="drawer" id="drawer" aria-label="设置">
+  <div class="drawer-h">
+    <b>设置</b>
+    <button class="x-btn" data-close-drawer>✕</button>
+  </div>
+  <div class="drawer-b">
+    <div class="dsec">
+      <div class="dsec-t">常用设置</div>
+      <div class="drow">
+        <span>卡拉OK字号</span>
+        <span class="mini" id="setSizeVal">34 px</span>
+      </div>
+      <input class="range" type="range" id="setSize" min="20" max="64" value="34" style="margin-bottom:14px">
+      <div class="drow"><span>高亮色</span></div>
+      <div class="chips" id="setHl" style="margin-bottom:14px">
+        <button class="chip on" data-hl="theme">跟随主题</button>
+        <button class="chip" data-hl="#FF8FB1">桃粉</button>
+        <button class="chip" data-hl="#7DE3C3">薄荷</button>
+        <button class="chip" data-hl="#FFD166">暖金</button>
+        <button class="chip" data-hl="#B388FF">紫罗兰</button>
+      </div>
+      <div class="drow">
+        <span>默认播放倍速</span>
+        <select id="setSpeed" style="width:110px;padding:7px 10px;background:var(--input);border-radius:10px">
+          <option value="0.5">0.5×</option>
+          <option value="0.75">0.75×</option>
+          <option value="1">1.0×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+      </div>
+      <div class="drow">
+        <span>界面动效</span>
+        <button class="sw on" id="setAnim" data-on="1"></button>
+      </div>
+      <div class="drow">
+        <span>舞台水印</span>
+        <button class="sw on" id="setWm" data-on="1"></button>
+      </div>
+      <div class="drow">
+        <span>打点提示音</span>
+        <button class="sw" id="setBeep" data-on="0"></button>
+      </div>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-t">预置主题</div>
+      <div class="theme-grid" id="presetGrid"></div>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-t">我的主题</div>
+      <div class="theme-grid" id="myThemeGrid"></div>
+      <p class="mini" id="myThemeEmpty" style="margin-top:10px">还没有自定义主题，下面新建一个试试。</p>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-t">自定义主题</div>
+      <input type="text" id="ctName" placeholder="主题名称，如「夜航喵」" maxlength="12" style="margin-bottom:10px">
+      <div class="drow">
+        <span>底色模式</span>
+        <select id="ctMode" style="width:120px;padding:7px 10px;background:var(--input);border-radius:10px">
+          <option value="dark">暗色</option>
+          <option value="light">亮色</option>
+        </select>
+      </div>
+      <div class="color-row" style="margin-top:12px">
+        <label>主色<input type="color" id="ctAccent" value="#FF8FB1"></label>
+        <label>辅色<input type="color" id="ctAccent2" value="#7DE3C3"></label>
+        <label>背景<input type="color" id="ctBg" value="#0A0710"></label>
+      </div>
+      <button class="btn btn-primary btn-sm" id="ctSave" style="width:100%">保存并应用</button>
+    </div>
+
+    <div class="dsec">
+      <div class="dsec-t">数据</div>
+      <div class="drow">
+        <span>清除本地数据</span>
+        <button class="btn btn-ghost btn-sm" id="clearData">清除</button>
+      </div>
+      <p class="mini">账号、主题、设置都保存在本机浏览器，不会上传。</p>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= 登录 / 注册 ================= -->
+<div class="modal" id="authModal">
+  <div class="mscrim" data-close-modal></div>
+  <div class="sheet">
+    <div class="sheet-h">
+      <div>
+        <b id="authTitle">登录 AMF</b>
+        <p>每次打开网页都需要重新登录</p>
+      </div>
+      <button class="x-btn" data-close-modal>✕</button>
+    </div>
+    <div class="sheet-b">
+      <div class="tabs">
+        <button class="on" data-tab="login">登录</button>
+        <button data-tab="reg">注册</button>
+      </div>
+      <label class="field" style="margin-top:0"><span>用户名</span>
+        <input type="text" id="auUser" placeholder="2-16 位字母或数字" autocomplete="off">
+      </label>
+      <label class="field"><span>密码</span>
+        <input type="password" id="auPass" placeholder="至少 6 位">
+      </label>
+      <label class="field hide" id="auPass2Wrap"><span>确认密码</span>
+        <input type="password" id="auPass2" placeholder="再输一次">
+      </label>
+      <label class="field hide" id="auCnWrap"><span>圈名 CN（可留空）</span>
+        <input type="text" id="auCn" placeholder="比如 貓柚マル">
+      </label>
+      <div class="form-msg" id="authMsg"></div>
+      <button class="btn btn-primary" id="authSubmit" style="width:100%">登录</button>
+      <p class="form-tip">示例账号：<b>demo</b> / <b>demo1234</b>。数据仅保存在本机浏览器，请勿使用真实密码。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 打卡 ================= -->
+<div class="modal" id="checkModal">
+  <div class="mscrim" data-close-modal></div>
+  <div class="sheet">
+    <div class="sheet-h">
+      <div>
+        <b>每日打卡</b>
+        <p id="checkSub">完成一道小题即自动打卡</p>
+      </div>
+      <button class="x-btn" data-close-modal>✕</button>
+    </div>
+    <div class="sheet-b" id="checkBody"></div>
+  </div>
+</div>
+
+<!-- ================= 前往个人主页确认 ================= -->
+<div class="modal" id="goModal">
+  <div class="mscrim" data-close-modal></div>
+  <div class="sheet" style="width:min(380px,100%)">
+    <div class="sheet-h"><div><b>你停留了好一会儿</b><p>已经在个人资料上停留 10 秒</p></div></div>
+    <div class="sheet-b">
+      <p style="font-size:13px;color:var(--dim);line-height:1.9">要现在前往个人中心主页，看看打卡记录和主题吗？</p>
+      <div style="display:flex;gap:10px;margin-top:18px">
+        <button class="btn btn-ghost" style="flex:1" data-close-modal>继续浏览</button>
+        <button class="btn btn-primary" style="flex:1" id="goProfileBtn">前往主页</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 用户悬浮卡 ================= -->
+<div class="ucard" id="ucard">
+  <div class="top">
+    <span class="ava" id="ucAva" style="width:44px;height:44px;font-size:17px;border-radius:15px">喵</span>
+    <div style="min-width:0">
+      <div class="nm" id="ucName">成员</div>
+      <div class="hd" id="ucHandle">@user</div>
+    </div>
+  </div>
+  <div class="st">
+    <div><b id="ucStreak">0</b><span>连续打卡</span></div>
+    <div><b id="ucTotal">0</b><span>累计打卡</span></div>
+    <div><b id="ucPoint">0</b><span>积分</span></div>
+  </div>
+  <div class="bar"><i id="ucBar"></i></div>
+  <div class="hint">停留 10 秒可前往个人主页</div>
+</div>
+
+<!-- ================= 个人中心 ================= -->
+<section class="view" id="profileView">
+  <div class="view-bar">
+    <div class="wrap" style="display:flex;align-items:center;gap:12px;padding:14px 0">
+      <button class="ic-btn" id="profBack" aria-label="返回">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <b style="font-size:14px;letter-spacing:.08em">个人中心</b>
+      <span class="mini" style="margin-left:auto">AMF · 成员主页</span>
+    </div>
+  </div>
+  <div class="wrap" style="padding:22px 0 60px">
+    <div class="card prof-head">
+      <span class="ava big" id="profAva">喵</span>
+      <div class="prof-id">
+        <h2 id="profCn">成员</h2>
+        <div class="u" id="profHandle">@user · 2026 年加入</div>
+        <div class="bio" id="profBio">还没有写简介。</div>
+        <div style="margin-top:10px" id="profBadges"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="btn btn-primary btn-sm" id="profCheckBtn">今日打卡</button>
+        <button class="btn btn-ghost btn-sm" id="profThemeBtn">更换主题</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b id="stStreak">0</b><span>连续打卡</span></div>
+      <div class="stat"><b id="stTotal">0</b><span>累计打卡</span></div>
+      <div class="stat"><b id="stPoint">0</b><span>积分</span></div>
+      <div class="stat"><b id="stRate">0%</b><span>答题正确率</span></div>
+    </div>
+
+    <div class="pgrid">
+      <div class="card">
+        <div class="side-h">最近 21 天打卡</div>
+        <div class="cal" id="profCal"></div>
+        <p class="mini" style="margin-top:12px">高亮色块为已打卡的日子，描边为今天。</p>
+      </div>
+      <div class="card">
+        <div class="side-h">最近打卡记录</div>
+        <div id="profRecs"><p class="mini">还没有打卡记录，去完成今天的第一题吧。</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="row-between" style="margin-bottom:12px">
+        <div class="side-h" style="margin:0">我的主题</div>
+        <button class="btn btn-ghost btn-sm" id="profThemeBtn2">新建主题</button>
+      </div>
+      <div class="theme-grid" id="profThemes" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))"></div>
+      <p class="mini" id="profThemeEmpty" style="margin-top:10px">还没有自定义主题。</p>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="side-h">账号</div>
+      <label class="field" style="margin-top:0"><span>圈名 CN</span>
+        <input type="text" id="profCnInput" placeholder="你的圈名">
+      </label>
+      <label class="field"><span>个人简介</span>
+        <textarea id="profBioInput" rows="2" placeholder="一句话介绍自己"></textarea>
+      </label>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-primary btn-sm" id="profSave">保存资料</button>
+        <button class="btn btn-ghost btn-sm" id="profLogout">退出登录</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
