@@ -115,7 +115,7 @@ function refreshSublineColor(){
    ========================================================= */
 const users = LS.get('amf_users', {});
 if(!users.demo){
-  users.demo = { user:'demo', pass:hashStr('demo1234'), cn:'貓柚マル', bio:'一群爱 Furry 的人，认真做字幕。', created:Date.now(), points:120, records:[] };
+  users.demo = { user:'demo', pass:hashStr('demo1234'), cn:'貓柚マル', bio:'一个由毛毛们组成的字幕组。', created:Date.now(), points:120, records:[] };
   LS.set('amf_users', users);
 }
 const AUTH = { me: null };
